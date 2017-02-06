@@ -1,39 +1,54 @@
-Our sentence is getting rather crowded with people and animals. So let’s return to the pristine simplicity of Mary chasing the monkey. But let’s give the heart-pounding action a setting: "Mary chases the monkey **in the park**".
+Volviendo al hecho de María persiguiendo un mono, vamos a añadir a la acción un escenario: "María persigue un mono **en el parque**".
 
 The phrase "in the park" is a prepositional phrase and there are a number of ways we can create it using simplenlg. The simplest way would be to pass the string "in the park" to the addComplement method:
 
-        SPhraseSpec p = nlgFactory.createClause("Mary", "chase", "the monkey");
-        p.addComplement("in the park");
-A more sophisticated way of creating this prepositional phrase, however, would be to specify the parts of the prepositional phrase – the preposition, determiner, noun phrase – and combine them:
+        SPhraseSpec p = nlgFactory.createClause("María", "perseguir", "un mono");
+        p.addComplement("en el parque");
+        
+Sin embargo, una forma más sofisticada de crear esta frase preposicional sería especificar las partes de la frase preposicional -la preposición y la frase nominal- y combinarlas:
 
-        NPPhraseSpec place = nlgFactory.createNounPhrase("park");
-        place.setDeterminer("the");
-        PPPhraseSpec pp = nlgFactory.createPrepositionPhrase();
+        NPPhraseSpec place = nlgFactory.createNounPhrase("el", "parque");
+        PPPhraseSpec pp = nlgFactory.createPrepositionPhrase("en");
         pp.addComplement(place);
-        pp.setPreposition("in");
-We then add the prepositional phrase as a complement to the ‘Mary chases the monkey’ sentence.
+        
+A continuación, añadimos la frase preposicional como un complemento a la frase "María persigue un mono".
 
         p.addComplement(pp);
-The table below shows three different ways of creating the prepositional phrase "in the park". As you can start to see, there are often several ways to realise sentences using simplenlg. The best way to do it depends on the needs of your system.
+        
+A continuación se muestran tres formas diferentes de crear la frase preposicional "en el parque". La mejor manera de hacerlo depende de las necesidades del sistema.
 
-![](https://raw.githubusercontent.com/simplenlg/simplenlg/master/docs/images/simplenlg_table3.png)
+* Forma simple:
 
-The third, sophisticated method requires much more code than the other two ways. So why then would we ever choose the third method?
+        p.addComplement("in the park");
+        
+* Forma semi-compleja:
 
-The main reason is that the third method allows you to add pieces to a phrase or sentence with much greater ease. We have to remind ourselves that simplenlg will normally be used in a larger program which chooses the content of a sentence – and that content will likely be determined in a piecemeal fashion. It’s much easier to have simplenlg add a word or clause to a phrase which has been defined in a modular way (i.e., parts of the sentence are divided into chunks and labeled) rather than having to add new information to a monolithic string whose parts are not differentiated. For example, if we wanted to describe the park as ‘leafy’, and we had used the 3rd method to define our sentence, all we would need to do is write the following code:
+        PPPhraseSpec pp = nlgFactory.createPrepositionPhrase("en", "el parque");
+        p.addComplement(pp);
+        
+* Forma compleja:
+
+        NPPhraseSpec place = nlgFactory.createNounPhrase("el", "parque");
+        PPPhraseSpec pp = nlgFactory.createPrepositionPhrase("en");
+        pp.addComplement(place);
+        p.addComplement(pp);
+
+El tercer método requiere mucho más código que las otras dos formas. Entonces, ¿por qué elegiríamos el tercer método?
+
+La razón principal es que el tercer método permite añadir partes a una frase o oración con mucha más facilidad. Tenemos que recordar que simpleNLG-es se usará normalmente en un programa más grande que seleccione el contenido de la oración, y que el contenido se determinará probablemente de manera fragmentada. Es mucho más fácil añadir una palabra o una cláusula a una frase que se ha definido de forma modular en lugar de tener que añadir nueva información a una cadena monolítica cuyas partes no están diferenciadas. Por ejemplo, si quisiéramos describir el parque como "frondoso" y hubiéramos utilizado el tercer método para definir nuestra oración, lo único que tendríamos que hacer es escribir el siguiente código:
 
         place.addPreModifier("leafy");
-Had we chosen the first or second methods, however, adding the adjective ‘leafy’ to the string ‘park’ would be a major hassle. Among other things, you would have to write code which could:
+        
+Si hubiéramos escogido el primer o segundo método, añadir el adjetivo 'frondoso' a la cadena 'parque' sería más complicado. Entre otras cosas, habría que escribir un código que:
 
+* Buscar dónde insertar la nueva palabra. En la mayoría de los casos esto requeriría analizar la cadena, que no es una tarea sencilla.
+* Romper la cadena en partes para permitir la inserción.
+* Insertar la palabra.
+* Determinar si esa inserción requiere cambiar otras partes de la cadena.
+* Unir de nuevo los trozos de la cadena de forma gramatical.
 
-* Find where to insert the new word in the string. In most cases this would require parsing the string, which is no simple task!
-* Break that string into pieces to allow the insertion.
-* Insert the word.
-* Determine whether that insertion requires changing the other bits of string.
-* Put the pieces of string back together in a grammatical way.
+En otras palabras, habría que programar un realizador como SimpleNLG.
 
-In other words, you would have to write a realiser like SimpleNLG!
+Entonces, ¿ por qué dado el inconveniente mencionado anteriormente elegiríamos definir una oración utilizando los métodos #1 y #2? Porque a veces simplemente queremos generar texto enlatado, es decir, texto que sabemos que no necesitará ser ampliado o cambiado y que simplemente queremos que la salida sea como está. Si sabemos que no vamos a cambiar una frase (como 'en el parque'), entonces tiene sentido tratarla como una entidad uniforme de la manera en que los dos primeros métodos lo hacen.
 
-So why, given the major drawback stated above, would we ever choose to define a sentence using methods #1 and #2? Because sometimes we simply want to generate canned text, i.e., text that we know won’t need to be enlarged or changed and which we simply want output as-is. If we know that we won’t be changing a phrase (such as ‘in the park’), then it makes sense to treat it as a uniform entity the way the first two methods do.
-
-→ For more examples of prepositional phrases, look at `testsrc/PrepositionalPhraseTest.java`.
+→ Para ver más ejemplos de frases preposicionales, ver `testsrc/PrepositionalPhraseTest.java`.

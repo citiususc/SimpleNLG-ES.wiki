@@ -1,34 +1,38 @@
-An `SPhraseSpec` can have multiple subjects, objects and complements but not multiple verbs (although a future version of SimpleNLG might include this functionality). This is done with the `CoordinatedPhraseElement` class. Let’s say you also have a giraffe that wants to chase the poor monkey. To place your giraffe in the fray, you would write:
+Un `SPhraseSpec` puede tener múltiples sujetos y complementos pero no verbos. Esto se consigue con la clase `CoordinatedPhraseElement`. Digamos que también tienes una jirafa que quiere perseguir al mono. Para añadir a tu jirafa tendrías que escribir:
 
-        NPPhraseSpec subject1 = nlgFactory.createNounPhrase("Mary");
-        NPPhraseSpec subject2 = nlgFactory.createNounPhrase("your", "giraffe");
+        NPPhraseSpec subject1 = nlgFactory.createNounPhrase("María");
+        NPPhraseSpec subject2 = nlgFactory.createNounPhrase("tu", "jirafa");
 
         CoordinatedPhraseElement subj = nlgFactory.createCoordinatedPhrase(subject1, subject2); 
-                  // may revert to nlgFactory.createCoordinatedPhrase( subject1, subject2 ) ;
         p.setSubject(subj);
-The resulting output is:
+        
+La salida resultante sería:
 
-        Mary and your giraffe chase the monkey.
-SimpleNLG has automatically added the conjunction ‘and’ and has changed the ending of the verb so that it agrees with the multiple subjects of the sentence.
+        María y tu jirafa persiguen un mono.
+        
+SimpleNLG-es añadió automáticamente la conjunción 'y' y cambió la conjugación del verbo para que coincida con los múltiples sujetos de la oración.
 
-Similarly, you can have multiple objects and complements in an `SPhraseSpec`. Let’s suppose Mary and your giraffe have found more people to terrorize in what’s turning out to be a growing parade of horror. Instead of `p.setObject(“the monkey”)`, you would write:
+Del mismo modo, podemos tener varios complementos en un `SPhraseSpec`. Suponiendo que María y tu jirafa han encontrado a más gente a quien aterrorizar. En lugar de `p.setObject (" un mono ")`, se escribiría:
 
-        NPPhraseSpec object1 = nlgFactory.createNounPhrase("the monkey");
-        NPPhraseSpec object2 = nlgFactory.createNounPhrase("George");
+        NPPhraseSpec object1 = nlgFactory.createNounPhrase("un mono");
+        NPPhraseSpec object2 = nlgFactory.createNounPhrase("a Jorge");
 
         CoordinatedPhraseElement obj = nlgFactory.createdCoordinatedPhrase(object1, object2); 
-                  // may revert to nlgFactory.createCoordinatedPhrase( subject1, subject2 ) ;
-        obj.addCoordinate("Martha");
+        obj.addCoordinate("a Marta");
         p.setObject(obj);
-The resulting output will be:
+        
+La salida resultante será:
 
-        Mary and your giraffe chase the monkey, George and Martha.
-If Mary and the devious giraffe run by so quickly that you can't see who they're chasing, you can change the conjunction on the coordinated elements:
+        María y tu jirafa persiguen un mono, a Jorge y a Marta.
+        
+Si Mary y la jirafa corren tan rápido que no se puede ver a quién persiguen, se puede cambiar la conjunción en los elementos coordinados:
 
         obj.setFeature(Feature.CONJUNCTION, "or");
-The resulting output will be:
+        
+La salida resultante será:
 
-        Mary and your giraffe chase the monkey, George or  Martha.
-As with many methods in SimpleNLG, the `createCoordinatedPhrase` method can take all kinds of arguments – `NPPhraseSpec`, `PPPhraseSpec`, or even simple strings.
+        María y tu jirafa persiguen un mono, a Jorge o a Marta.
+        
+Como ocurre con muchos métodos en SimpleNLG-es, el método `createCoordinatedPhrase` puede recibir todo tipo de argumentos -` NPPhraseSpec`, `PPPhraseSpec` o incluso cadenas de texto.
 
-→ For more examples on coordination, look at `testsrc/ClauseAggregationTest.java`.
+→ Para ver más ejemplos de coordinación, ver `testsrc/ClauseAggregationTest.java`.

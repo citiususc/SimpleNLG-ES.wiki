@@ -1,5 +1,5 @@
-Some of the people who will want to use the SimpleNLG library will be:
+Algunas de las personas que pueden querer utilizar la librería de SimpleNLG-es serían:
 
-* Researchers who are concentrating on their own implementations of document planning or microplanning and who don’t want to be bothered with the automatic and mundane tasks of realisation.
-* Students who want to learn more about natural language generation.
-* Anyone who wants to write programs that can generate English sentences.
+* Investigadores que están desarrollando sus propias implementaciones de planificación de documentos o microplanning y que no quieren preocuparse por las tareas de realización.
+* Estudiantes que quieran aprender más sobre generación de lenguaje natural.
+* Cualquiera que quiera escribir programas que puedan generar oraciones en español o inglés.

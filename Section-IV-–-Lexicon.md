@@ -1,22 +1,14 @@
-Like other natural language processing systems, SimpleNLG needs information about words; this is called a Lexicon. Simplenlg comes with a simple lexicon built into the system, which is accessed via:
+Al igual que otros sistemas de procesamiento de lenguaje natural, SimpleNLG-es necesita información acerca de las palabras; Esto se llama un lexicon. SimpleNLG-es viene con un lexicon simple integrado en el sistema, al que se accede a través de:
 
-        Lexicon lexicon = Lexicon.getDefaultLexicon();
+        Lexicon lexicon = new XMLLexicon();
 
-SimpleNLG can also use the 300MB NIH Specialist lexicon, which has outstanding coverage of medical terminology as well as excellent coverage of everyday English. For information on setting up this lexicon, please see Appendix C.
+También se puede crear un lexicon propio. La forma más sencilla de hacerlo es, editando `default-spanish-lexicon.xml`, en el archivo jar de simpleNLG-es. Si el nuevo lexicon se llama `mi-lexicon.xml`, y se guarda en el directorio de trabajo actual, se puede acceder a él de la siguiente forma:
 
-You can also create your own lexicon if you wish. The easiest way to do this is probably to edit `default-lexicon.xml` (the default lexicon file), this is in res/default-lexicon.xml in the simplenlg zip file. If your new lexicon is called `my-lexicon.xml`, and is saved in your current working directory, you can access it as follows:
+        Lexicon lexicon = new XMLLexicon("mi-lexicon.xml");
 
-        Lexicon lexicon = new XMLLexicon("my-lexicon.xml");
+Para acceder a un lexicon fuera del directorio de trabajo actual, se debe indicar el nombre completo de la ruta (por ejemplo, "`/home/lexicons/mi-lexicon.xml`", "`C:\lexicons\mi-lexicon.xml`" ).
 
-To access a lexicon outside of the current working directory, provide the full path name (e.g., “`/home/staff/lexicons/my-lexicon.xml`”, “`C:\lexicons\my-lexicon.xml`”).[1]
-
-Once we have a lexicon, we can create an `NLGFactory` (object which creates simplenlg structures) and a realiser (object which transforms simplenlg structures into text), as follows:
+Una vez que tengamos un lexicon, podemos crear un `NLGFactory` (objeto que crea la estructura) y un `realiser` (objeto que transforma las estructuras en texto), de la siguiente forma:
 
         NLGFactory nlgFactory = new NLGFactory(lexicon);
         Realiser realiser = new Realiser(lexicon);
-
-→ For more examples, look at `testsrc/MultipleLexiconTest.java` and `testsrc/NIHDBLexiconTest.java`.
-
----
-
-[1] Note that in SimpleNLG V4, there are no lexicon methods to directly get inflected variants of a word; in other words, there is no equivalent in V4 of the SimpleNLG V3 `getPlural()`, `getPastParticiple()`, etc. methods. It is possible in V4 to compute inflected variants of words, but the process is more complicated: basically we need to create an InflectedWordElement around the base form, add appropriate features to this InflectedWordElement, and then realise it.

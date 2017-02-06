@@ -1,68 +1,72 @@
-We've seen a lot of ways to create individual sentences. But what do you do if you want to put those sentences together, for example, to create a larger paragraph? SimpleNLG can do this using the `DocumentElement` class. The `DocumentElement` class is used to define elements that form part of a larger textual structure (documents, sections, paragraphs, sentences, lists).
+Hemos visto muchas formas de crear frases individuales. Pero, ¿qué haces si quieres juntar esas frases para crear un párrafo más grande? SimpleNLG-es puede hacerlo utilizando la clase `DocumentElement`. Esta clase se utiliza para definir elementos que forman parte de una estructura textual mayor (documentos, secciones, párrafos, oraciones, listas).
 
-To create a paragraph, you would combine some `DocumentElement` instances using `createParagraph`. To create a section, you would combine `DocumentElement` instances using `createSection`. Similarly, to create a list, you could combine these elements using `createList`, and to create a document, you would use createDocument. Below, we discuss the use of `createParagraph` and `createSection`.
+Para crear un párrafo, se combinan las instancias de "DocumentElement" usando `createParagraph`. Para crear una sección, se combinan las instancias `DocumentElement` con` createSection`. Del mismo modo, para crear una lista, se pueden combinar estos elementos utilizando `createList`, y para crear un documento, se debería usar `createDocument`. A continuación, se analiza el uso de `createParagraph` y` createSection`.
 
-## Creating a Paragraph
+## Creando un párrafo
 
-The `createParagraph` method takes either an array of sentences or individual sentences added via addComponent. These sentences are then placed together as a paragraph.
+El método `createParagraph` toma una lista de oraciones o frases simples añadidas a través del método `addComponent`. Estas oraciones se unen en forma de párrafo.
 
-As a first step, let's add the following to the import statement at the beginning of the file:
+Como primer paso, añadimos la siguiente sentencia de importación al principio del archivo:
 
         import java.util.Arrays;
-This will let us pass an array to the `createParagraph` method later. Okay, now we're ready to format a paragraph. First, we define some sentences:
+        
+Esto nos permitirá pasar una lista al método `createParagraph` más adelante. Ahora estamos listos para dar formato a un párrafo. En primer lugar, definimos algunas oraciones:
 
-        SPhraseSpec p1 = nlgFactory.createClause("Mary", "chase", "the monkey");
-        SPhraseSpec p2 = nlgFactory.createClause("The monkey", "fight back"); 
-        SPhraseSpec p3 = nlgFactory.createClause("Mary", "be", "nervous");
+        SPhraseSpec p1 = nlgFactory.createClause("María", "perseguir", "un mono");
+        SPhraseSpec p2 = nlgFactory.createClause("el mono", "pelear"); 
+        SPhraseSpec p3 = nlgFactory.createClause("María", "estar", "nerviosa");
 
-Next, we define these sentences as being `DocumentElement` instances:
+A continuación, definimos estas oraciones como instancias de `DocumentElement`:
 
         DocumentElement s1 = nlgFactory.createSentence(p1);
         DocumentElement s2 = nlgFactory.createSentence(p2);
         DocumentElement s3 = nlgFactory.createSentence(p3);
 
-We can then pass these elements as a list to the `createParagraph` method:
+A continuación, podemos pasar estos elementos como una lista al método `createParagraph`:
 
         DocumentElement par1 = nlgFactory.createParagraph(Arrays.asList(s1, s2, s3)); [1]
 
-And then realise the paragraph:
+Y finalmente, realizamos el párrafo:
 
         String output = realiser.realise(par1).getRealisation();
         System.out.println(output);
-The resulting output is:
+        
+La salida resultante es:
 
-        Mary chases the monkey. The monkey fights back. Mary is nervous.
+        María persigue un mono. El mono pelea. María está nerviosa.
 
-Note that in the last couple steps, we're using the realiser differently than in all of the previous examples: Instead of using `realiser.realiseSentence()`, as we did for individual sentences, we're now using the more general `realiser.realise().getRealisation()`.
+Hay que tener en cuenta que en los últimos pasos, estamos usando el realiser de manera diferente que en todos los ejemplos anteriores: En lugar de usar `realiser.realiseSentence ()`, como lo hicimos para las oraciones individuales, ahora estamos usando `Realiser.realise().getRealisation()`.
 
-## Creating a Section
+## Creando una sección
 
-Let's say you want to have a bunch of paragraphs, organized together under one section header. To do this, you would use `createSection()`.
+Digamos que queremos tener un montón de párrafos, organizados juntos bajo un encabezado de sección. Para hacer esto, se usaría `createSection()`.
 
-With our earlier code in place, you can create a section with a header like this:
+Con nuestro código anterior, podemos crear una sección con un encabezado como este:
 
-        DocumentElement section = nlgFactory.createSection("The Trials and Tribulations of Mary and the Monkey");
-A paragraph can then be added to this section:
+        DocumentElement section = nlgFactory.createSection("Los juicios y afliciones de María y el mono");
+        
+Un párrafo se puede agregar a esta sección:
 
         section.addComponent(par1);
-You can then realise this section as in the previous example:
+        
+A continuación, se puede realizar esta sección como en el ejemplo anterior:
 
         String output = realiser.realise(section).getRealisation();
         System.out.println(output);
 
-→ For more examples of DocumentElements, look at `testsrc/DocumentElementTest.java`.
+→ Para ver más ejemplos de DocumentElement, ver `testsrc/DocumentElementTest.java`.
 
-## HTML Output
+## Salida HTML
 
-By default, simplenlg produces plain text output. If you want output with HTML markups, add an HTMLFormatter to your realiser, for example
+De forma predeterminada, simplenlg produce una salida de texto plano. Si se desea una salida con etiquetas HTML, se debe añadir un HTMLFormatter al realiser, por ejemplo:
 
         realiser.setFormatter(new HTMLFormatter());
 
-→ For examples of simplenlg input and corresponding HTML output, look at `HTMLFormatterTest.java`.
+→ Para ver más ejemplos con salida HTML, ver `HTMLFormatterTest.java`.
 
 ***
 
-[1] You may also add individual sentences thus:
+[1] También se puede agregar oraciones individuales:
 
         DocumentElement par1 = nlgFactory.createParagraph();
         par1.addComponent(s1); // ...etc.

@@ -1,34 +1,20 @@
-## Introduction
-The tutorial provides information about the simpleNLG library, how to set it up and how to use it. The following pages assume that you have a basic knowledge of java and object oriented programming. For example, you will need to understand what a class and an instance of a class are.
+## Introducción
+Este tutorial proporciona información sobre la biblioteca simpleNLG-es, cómo configurarla y cómo usarla. En las páginas siguientes se asumen conocimientos básicos de java y programación orientada a objetos. Por ejemplo, es necesario entender qué es una clase y una instancia de una clase.
 
-## Details
-**Table of contents**
+## Detalles
+**Tabla de contenido**
 
-* [Section I – What is SimpleNLG?](Section I – What is SimpleNLG?)
-* [Section II – Who uses SimpleNLG?](Section II – Who uses SimpleNLG?)
-* [Section III – Getting started](Section III – Getting started)
-* [Section IV – Lexicon](Section IV – Lexicon)
-* [Section V – Generating a simple sentence](Section V – Generating a simple sentence)
-* [Section VI – Verbs](Section VI – Verbs)
-* [Section VII – What are complements?](Section VII – What are complements?)
-* [Section VIII – Adding adjectives via ‘modifier’](Section VIII – Adding adjectives via ‘modifier’)
-* [Section IX – Modifiers vs. complements](Section IX – Modifiers vs. complements)
-* [Section X – Adding multiple subjects, objects and complements](Section X – Adding multiple subjects, objects and complements)
-* [Section XI – Prepositional phrases](Section XI – Prepositional phrases)
-* [Section XII – Different ways of specifying a phrase](Section XII – Different ways of specifying a phrase)
-* [Section XIII – Generating a sentence with multiple clauses](Section XIII – Generating a sentence with multiple clauses)
-* [Section XIV – Beyond sentences: Generating paragraphs, sections, lists, documents, oh my!](Section XIV – Beyond sentences)
-* [Section XV – Appendix A – NLG and SimpleNLG](Section XV – Appendix A – NLG and SimpleNLG)
-* [Section XVI – Appendix B – SimpleNLG and Eclipse](Section XVI – Appendix B – SimpleNLG and Eclipse)
-* [Section XVII – Appendix C – Using the NIH Specialist Lexicon](Section XVII – Appendix C – Using the NIH Specialist Lexicon)
-
-**Contributors:**
-
-* James Christie
-* Albert Gatt
-* Roman Kutlak
-* Donald Matheson
-* Margaret Mitchell
-* Ehud Reiter
-* Chris Venour
-* Saad Mahamood
+* [Sección I - ¿Qué es SimpleNLG-es?](Section I – What is SimpleNLG?)
+* [Sección II - ¿Quién puede usar SimpleNLG-es?](Section II – Who uses SimpleNLG?)
+* [Sección III - Primeros pasos](Section III – Getting started)
+* [Sección IV - Lexicon](Section IV – Lexicon)
+* [Sección V - Generando una oración simple](Section V – Generating a simple sentence)
+* [Sección VI - Verbos](Section VI – Verbs)
+* [Sección VII - ¿Qué son los complementos?](Section VII – What are complements?)
+* [Sección VIII - Adición de adjetivos mediante el 'modifier'](Section VIII – Adding adjectives via ‘modifier’)
+* [Sección IX - Modificadores vs. complementos](Section IX – Modifiers vs. complements)
+* [Sección X - Añadiendo múltiples sujetos y complementos](Section X – Adding multiple subjects, objects and complements)
+* [Sección XI - Frases preposicionales](Section XI – Prepositional phrases)
+* [Sección XII - Diferentes formas de especificar una frase](Section XII – Different ways of specifying a phrase)
+* [Sección XIII - Generando una oración con múltiples cláusulas](Section XIII – Generating a sentence with multiple clauses)
+* [Sección XIV - Más allá de las oraciones](Section XIV – Beyond sentences)

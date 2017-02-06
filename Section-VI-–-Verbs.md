@@ -1,60 +1,65 @@
-Verbs should be specified in infinitive ("to XXX") form. However, as a convenience, simplenlg will usually accept inflected forms of verbs as well. For example:
+Los verbos se deben especificar en forma infinitiva. Sin embargo, generalmente también se aceptarán formas conjugadas de los verbos. Por ejemplo:
 
-        p.setVerb("is");
+        p.setVerb("es");
 
-is equivalent to
+es equivalente a
 
-        p.setVerb("be");
+        p.setVerb("ser");
 
-You can specify particles (prepositions which accompany a verb) by writing the following:
-
-        p.setVerb("pick up");
-        p.setVerb("put down");
-
-Verbs in SimpleNLG can have one of three different tenses: past, present and future. Let’s say we’ve written the following SimpleNLG code which yields the sentence "Mary chases the monkey.":
+Los verbos en SimpleNLG pueden tener uno de los tres tiempos diferentes: pasado, presente y futuro. Si tenemos el siguiente código que produce la oración "María persigue al mono".
 
         SPhraseSpec p = nlgFactory.createClause();
-        p.setSubject("Mary");
-        p.setVerb("chase");
-        p.setObject("the monkey");
+        p.setSubject("María");
+        p.setVerb("perseguir");
+        p.setObject("un mono");
 
-In order to set this in the past, we would add the line:
+Para poner esto en pasado, habría que añadir la línea:
 
         p.setFeature(Feature.TENSE, Tense.PAST);
-thus rendering the sentence:
+        
+Obteniendo la oración:
 
-        Mary chased the monkey.
-If Mary is instead busy with other things and forced to postpone her exercise, we could write:
+        María persiguió un mono.
+        
+Si María está ocupada con otras cosas y tiene que posponer su ejercicio, podríamos escribir:
 
         p.setFeature(Feature.TENSE, Tense.FUTURE);
-yielding the sentence:
+        
+Obteniendo la oración:
 
-        Mary will chase the monkey.
-Negation If negated is set to true, the negative form of the sentence is produced. For example adding the following line to the previous:
+        María perseguirá un mono.
+        
+Para generar la forma negativa de la oración agregamos la siguiente línea a la anterior:
 
         p.setFeature(Feature.NEGATED, true);
-will change the resulting sentence to:
+        
+Que cambiará la frase resultante a:
 
-        Mary will not chase the monkey.
-Questions Simplenlg can generate simple yes/no questions. For example:
+        María no perseguirá un mono.
+        
+SimpleNLG-es puede generar preguntas simples de sí / no. Por ejemplo:
 
-        p.setSubject("Mary");
-        p.setVerb("chase");
-        p.setObject("the monkey");
+        p.setSubject("María");
+        p.setVerb("perseguir");
+        p.setObject("un mono");
         p.setFeature(Feature.INTERROGATIVE_TYPE, InterrogativeType.YES_NO);
-will generate:
+        
+Generará:
 
-        Does Mary chase the monkey?
-Simplenlg can also generate simple WH questions. For example:
+        ¿Perseguirá María al mono?
+        
+SimpleNLG-es también puede generar preguntas sencillas. Por ejemplo:
 
-        p.setSubject("Mary");
-        p.setVerb("chase");
+        p.setSubject("María");
+        p.setVerb("perseguir");
         p.setFeature(Feature.INTERROGATIVE_TYPE, InterrogativeType.WHO_OBJECT);
+        
 will generate:
 
-        Who does Mary chase?
-→ For more examples on questions, look at `testsrc/InterrogativeTest.java`.
+        ¿A quién persigue María?
+        
+→ Para ver más ejemplos de preguntas, ver `testsrc/InterrogativeTest.java`.
 
-Features `TENSE`, `NEGATED`, and `INTERROGATIVE_TYPE` are examples of features which can be set on a `SPhraseSpec`. Many other features are also allowed, including `MODAL`, `PASSIVE`, `PERFECT`, and `PROGRESSIVE`. Detailed information about allowable features are given in the simpleNLG API documentation.
+Las características `TENSE`,` NEGATED` y `INTERROGATIVE_TYPE` son ejemplos de características que se pueden establecer en una ` SPhraseSpec`. Muchas otras características también están permitidas, incluyendo `MODAL`,` PASSIVE`, `PERFECT`, y` PROGRESSIVE`. La información detallada sobre las características permitidas se proporciona en la documentación de la API de simpleNLG-es.
 
-→ For more examples on verbs, look at `testsrc/VerbPhraseTest.java`.
+→ Para ver más ejemplos sobre verbos, ver `testsrc/VerbPhraseTest.java`.

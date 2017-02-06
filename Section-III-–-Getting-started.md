@@ -1,29 +1,31 @@
-It’s important to note that SimpleNLG is a library [1], not an application! This means you cannot run it as a Java program – it does not have a "main" method. You need to create your own Java program which makes use of simplenlg classes and methods.
+Es importante destacar que SimpleNLG-es es una librería[1], no una aplicación. Esto significa que no se puede ejecutar como un programa Java - no tiene un método "main". Es necesario crear un programa Java que utilice sus clases y métodos.
 
-To enable your program to make use of the simplenlg library, you’ll need to:
+Para hacer uso de la librería simpleNLG-es, es necesario:
 
-* Download the simplenlg zip file from the Download tab.
-* Extract then add simplenlg’s jar file to your classpath. (For instructions on how to do this in Eclipse, see Appendix B).
-* Create a new Java class which has the main method in it. In this example, let’s call the new class TestMain.
-* At the top of that class, put in the following import statements:
+* Descargar el archivo zip de simpleNLG-es.
+* Extraer y añadir el archivo jar de simpleNLG-es al classpath.
+* Crear una nueva clase Java que tenga el método "main" en ella. En este ejemplo, vamos a llamar a la nueva clase TestMain.
+* En la parte superior de la clase, añadir los siguientes "import":
 
         import simplenlg.framework.*;
         import simplenlg.lexicon.*;
-        import simplenlg.realiser.english.*;
+        import simplenlg.lexicon.spanish.XMLLexicon;
+        import simplenlg.realiser.spanish.*;
         import simplenlg.phrasespec.*;
         import simplenlg.features.*;
 
-* Create a SimpleNLG lexicon, NLGFactory, and realiser using the following statements:
+* Crear un lexicon, NLGFactory y realiser:
 
-        Lexicon lexicon = Lexicon.getDefaultLexicon();
+        Lexicon lexicon = new XMLLexicon();
         NLGFactory nlgFactory = new NLGFactory(lexicon);
         Realiser realiser = new Realiser(lexicon);
 
-Following these steps, you should have code that looks like the following:
+Siguiendo estos pasos, se debería obtener un código similar a este:
 
         import simplenlg.framework.*;
         import simplenlg.lexicon.*;
-        import simplenlg.realiser.english.*;
+        import simplenlg.lexicon.spanish.XMLLexicon;
+        import simplenlg.realiser.spanish.*;
         import simplenlg.phrasespec.*;
         import simplenlg.features.*;
 
@@ -31,61 +33,69 @@ Following these steps, you should have code that looks like the following:
         public class TestMain {
 
                 public static void main(String[] args) {
-                        Lexicon lexicon = Lexicon.getDefaultLexicon();
+                        Lexicon lexicon = new XMLLexicon();
                         NLGFactory nlgFactory = new NLGFactory(lexicon);
                         Realiser realiser = new Realiser(lexicon);
-
                 }
 
         }
 
-**Figure 1**: A Java class which is ready to make use of the simplenlg library.
+**Figura 1**: Clase Java lista para hacer uso de la librería simpleNLG-es.
 
-You’re now ready to make use of simplenlg to generate sentences!
+Ahora ya se puede hacer uso de la librería para generar oraciones.
 
-→ For further examples on ways to use simplenlg, take a look at the java files in `testsrc`. A stand-alone example is provided in `testsrc/StandAloneExample.java`.
+→ Para obtener más ejemplos sobre cómo utilizar simpleNLG-es, revisar los archivos java en la carpeta `test`.
 
-## Generating the simplest kind of phrase in SimpleNLG
+## Generar el tipo más simple de frase en SimpleNLG-es
 
-Let’s create the simplest kind of sentence allowed in SimpleNLG: canned text, i.e., a string which we’d like output to the screen as is. For instance, let’s say we are writing a program which takes input from users and generates a different paragraph depending on the various inputs. But let’s say that no matter what, we always want the first line of the paragraph to be “My dog is happy” because we feel everyone should share in the good news. The SimpleNLG code to do this is:
+Vamos a crear el tipo más simple de frase permitida en SimpleNLG-es: texto enlatado, es decir, una cadena que nos gustaría que salga por pantalla tal y como está. Por ejemplo, si estamos escribiendo un programa que toma la entrada de los usuarios y genera un párrafo diferente dependiendo de las diversas entradas pero siempre queremos que la primera línea del párrafo sea "Mi perro es feliz". El código para hacer esto es:
 
-        NLGElement s1 = nlgFactory.createSentence("my dog is happy");
+        NLGElement s1 = nlgFactory.createSentence("mi perro es feliz");
 
-We now need to use the Realiser to output the string:
+Ahora necesitamos usar el Realiser para generar la salida de la cadena:
 
         String output = realiser.realiseSentence(s1);
         System.out.println(output);
 
-It’s important to note that you only need to create the `Lexicon`, `NLGFactory`, and `Realiser` once within your program; you don’t need to create them for every sentence you generate. So a good idea is to create these at the start of your program and use them over the lifetime of the program run.
+Es importante tener en cuenta que sólo es necesario crear el `Lexicon`,` NLGFactory` y `Realiser` una vez dentro del programa; No es necesario crearlos para cada frase que se vaya a generar. Así que una buena idea es crearlos al inicio del programa y utilizarlos durante la ejecución del programa.
 
-## The main steps involved in generating a more complicated sentence
+## Pasos necesarios para generar una oración más compleja
 
-The last example was the simplest way to create a sentence, and as you can see, it requires you to do most of the work. Now let's take a look at how to get SimpleNLG to do most of the work. Keep in mind that SimpleNLG is pretty flexible in this way, and there are several other ways to generate sentences – many of the things that you think of will probably work as well.
+El ejemplo anterior es la forma más sencilla de crear una oración. Ahora veremos cómo utilizar SimpleNLG-es para hacer la mayor parte del trabajo, hay que tener en cuenta que es bastante flexible y hay varias maneras de generar oraciones.
 
-At the most fine-grained level, SimpleNLG understands what a sentence is using a class called `SPhraseSpec`. This is accessible through the `NLGFactory`, using the `createClause` method. The ideas of ‘verb phrase’, ‘noun phrase’, ‘prepositional phrase’, ‘adjective phrase’, and ‘adverb phrase’ are are also all accessible through `NLGFactory`, using `createVerbPhrase`, `createNounPhrase`, `createPrepositionPhrase`, etc. These return similarly named classes – `VPPhraseSpec`, `NPPhraseSpec`, `PPPhraseSpec`, `AdjPhraseSpec`, and `AdvPhraseSpec`.
+En el nivel más bajo, SimpleNLG-es entiende que una oración está usando una clase llamada `SPhraseSpec`. Esta es accesible a través de `NLGFactory`, usando el método` createClause`. Los conceptos de 'frase verbal', 'frase nominal', 'frase preposicional', 'frase adjetiva' y 'frase adverbial' también se pueden acceder a través de `NLGFactory`, usando ` createVerbPhrase`, `createNounPhrase`,` createPrepositionPhrase` , etc. Estos métodos devuelven clases con nombres similares - `VPPhraseSpec`,` NPPhraseSpec`, `PPPhraseSpec`,` AdjPhraseSpec` y `AdvPhraseSpec`.
 
-In order to build a sentence using these SimpleNLG concepts or classes, you will normally follow these steps (all of this will be further explained in Sections V and on):
+Para construir una oración utilizando las clases de SimpleNLG-es, normalmente hay que seguir estos pasos (explicados más detalladamente en las Secciones V y siguientes):
 
-* Create an instance of NLGFactory.
-* Create a placeholder for the sentence using NLGFactory's createClause method. (This returns an SPhraseSpec instance.)
-* Create a verb, subject, and object using NLGFactory's createVerbPhrase and createNounPhrase methods. (These return VPPhraseSpec and NPPhraseSpec instances.)
-* If you want, create prepositional phrases, adjective phrases, and adverb phrases using NLGFactory's createPrepositionPhrase, createAdjectivePhrase, and createAdverbPhrase methods. (These return PPPhraseSpec, AdjPhraseSpec and AdvPhraseSpec instances.)
-* Indicate what role these various parts of speech will play in the desired sentence. For example, specify that you want a particular noun phrase to be the subject of the sentence, and some other noun phrase to be the object, using setSubject and setObject. Specify the verb using setVerb, and the complement (e.g., the prepositional phrase) using addComplement.
-* Create a SimpleNLG object called the Realiser.
-* Ask the Realiser to ‘realise’ or transform the SPhraseSpec instance into a syntactically correct string.
+* Crear una instancia de NLGFactory.
+* Crear la oración utilizando el método createClause de NLGFactory. (Este método devuelve una instancia de SPhraseSpec.)
+* Crear un verbo, sujeto y complemento directo usando los métodos createVerbPhrase y createNounPhrase de NLGFactory. (Estos métodos devuelven instancias de VPPhraseSpec y NPPhraseSpec).
+* Opcionalmente, crear frases preposicionales, frases adjetivas y adverbios utilizando los métodos createPrepositionPhrase, createAdjectivePhrase y createAdverbPhrase de NLGFactory. (Estos métodos devuelven instancias PPPhraseSpec, AdjPhraseSpec y AdvPhraseSpec).
+* Indicar el papel que las partes del discurso desempeñarán en la frase. Por ejemplo, especificar que una frase sustantiva es el sujeto de la oración y otra frase nominal es el complemento directo, utilizando setSubject y setObject. Especificar el verbo usando setVerb, y un complemento (por ejemplo, una frase preposicional) usando addComplement.
+* Crear un objeto SimpleNLG llamado Realiser.
+* Pedir al Realiser que transforme la instancia de SPhraseSpec en una cadena sintácticamente correcta.
 
-You now have a string which is a grammatical English phrase or sentence and it can be treated like any other Java string. For instance, you can manipulate it further or print it out using the Java method `System.out.println`.
+Finalmente se obtiene una cadena de texto que es una frase o oración y puede tratarse como cualquier otra cadena de texto de Java.
 
-Note that this is the most detailed approach: You can actually just use `setSubject`, `setVerb`, etc., by passing these methods simple strings as arguments. Unless you're doing more complicated things, first specifying that a subject is an `NPPhraseSpec` or that a verb is a `VPPhraseSpec` is not even necessary! See Section V for an example of actual Java code used to generate a sentence.
+Hay que tener en cuenta que este es el enfoque más detallado: en realidad se puede utilizar sólo `setSubject`,` setVerb`, etc., pasando a estos métodos cadenas de texto simples como argumentos. A menos que se vayan a hacer cosas más complicadas, especificar que un sujeto es un `NPPhraseSpec` o que un verbo es un` VPPhraseSpec` no es necesario! Consultar la Sección V para ver un ejemplo de código Java real utilizado para generar una oración.
 
-Below is quick breakdown of the main parts of speech that simplenlg can handle. The rest of the tutorial will discuss each of these parts of speech in more detail.
+A continuación se muestra un desglose de las partes principales del discurso que simpleNLG-es puede generar. El resto del tutorial discutirá cada una de estas partes con más detalle.
 
-![](https://raw.githubusercontent.com/simplenlg/simplenlg/c68ac7a8bc96a106f8df1314eddb42a55e50ff11/docs/images/simplenlg_table1.png)
+|Parte del discurso|Tipo de frase|Ejemplos|Método|
+|------------------|-------------|--------|------|
+|Sujeto|Frase nominal|"el niño"|setSubject()|
+|Verbo|Frase verbal|"dió"|setVerb()|
+|Complemento directo|Frase nominal|"un regalo"|setObject()|
+|Complemento indirecto|Frase preposicional|"al perro"|setIndirectObject()|
+|Complementos|Frase preposicional|"en el parque"|addComplement()|
+| |Cláusula "que"|"que Sara ve a Juan"||
+| |Frase adjetiva|"encantado de conocerte"||
+| |Frase adverbial|"muy rápido"||
+|Modificadores|Cláusula "que"|"la chica que conocía"|addModifier()|
+| |Frase adjetiva|"bonita"||
+| |Frase adverbial|"rápidamente"||
+**Tabla 1**: Las partes del discurso que simpleNLG-es puede utilizar. Los modificadores y artículos se añaden a otras frases, el resto se añaden a una oración.
 
 ---
 
-[1] A library or API is a collection of methods/functions that people can make use of in their programs. This saves programmers from having to write that code themselves.
-
-[2] This is actually a Complementiser Phrase, which is not currently implemented in simplenlg. Instead, such phrases can just be written as strings, then specified as complements.
-
-[3] This may also be added as a modifier to the full sentence, and will be interpreted as modifying the main verb.
+[1] Una librería o API es una colección de métodos/funciones que se pueden usar en otros programas. Esto evita que los programadores tengan que escribir ese código ellos mismos.

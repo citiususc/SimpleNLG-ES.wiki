@@ -1,32 +1,33 @@
-In the sample Java class TestMain shown above, we have the statements:
+En la clase Java de prueba TestMain mostrada anteriormente, tenemos las siguientes sentencias:
 
         import simplenlg.framework.*;
         import simplenlg.lexicon.*;
-        import simplenlg.realiser.english.*;
+        import simplenlg.lexicon.spanish.XMLLexicon;
+        import simplenlg.realiser.spanish.*;
         import simplenlg.phrasespec.*;
         import simplenlg.features.*;
 
-These classes allow you to specify the parts of speech of a sentence and to perform various operations on them. It’s important to note that SimpleNLG provides only a simple grammar: its notions of a sentence, noun phrase, etc., are very basic and are by no means representative of the incredibly varied and complicated grammar of the English language.
+Estas clases permiten especificar las partes del discurso de una oración y realizar varias operaciones sobre ellas. Es importante destacar que SimpleNLG-es proporciona sólo una gramática sencilla: sus nociones de oración, frase nominal, etc., son muy básicas y no representan de ningún modo la gramática increíblemente variada y complicada del español.
 
-Let’s see how we would define and combine various parts of speech to generate a simple sentence such as "Mary chases the monkey". As discussed in Section III, we’ll make use of the SimpleNLG construct `SPhraseSpec`, which allows us to define a sentence or a clause in terms of its syntactic constituents. This is useful because it allows us to hand different parts of a clause to SimpleNLG, in no particular order, and SimpleNLG will assemble those parts into the appropriate grammatical structure.
+Veamos cómo definiríamos y combinaríamos diferentes partes del discurso para generar una oración simple como "María persigue el mono". Como se discutió en la Sección III, utilizaremos la construcción de SimpleNLG `SPhraseSpec`, que nos permite definir una oración o una cláusula en términos de sus constituyentes sintácticos. Esto es útil porque nos permite añadir diferentes partes de una cláusula, sin orden particular, y SimpleNLG-es ordenará esas partes en una estructura gramatical adecuada.
 
         SPhraseSpec p = nlgFactory.createClause();
-        p.setSubject("Mary");
-        p.setVerb("chase");
-        p.setObject("the monkey");
+        p.setSubject("María");
+        p.setVerb("perseguir");
+        p.setObject("un mono");
 
-The above set of calls to SimpleNLG defines the components of the sentence we wish to construct: we have specified a subject, a verb and an object for our sentence. Now, all that remains is to use the Realiser, which will take these different components of the sentence, combine them, and realise the text to make the result syntactically and morphologically correct:
+El conjunto anterior de llamadas define los componentes de la oración que deseamos construir: se ha especificado un sujeto, un verbo y un complemento directo para nuestra oración. Ahora, lo único que falta es usar el Realiser, que tomará estos diferentes componentes de la oración, los combinará y generará el texto para que el resultado sea sintáctica y morfológicamente correcto:
 
-        String output2 = realiser.realiseSentence(p); // Realiser created earlier.
+        String output2 = realiser.realiseSentence(p);
         System.out.println(output2);
 
-The resulting output is:
+La salida resultante sería:
 
-        Mary chases the monkey.
+        María persigue un mono.
 
-When parts of speech are defined and assembled into an instance of the `SPhraseSpec` class, methods associated with that class such as `setSubject`, `setVerb` and `setObject`, assemble the parts of speech by obeying the simple grammar embodied in SimpleNLG [1].
+Cuando las partes del discurso se definen y unen en una instancia de la clase `SPhraseSpec`, los métodos asociados con esa clase como` setSubject`, `setVerb` y` setObject`, unen las partes del discurso siguiendo la gramática simple incorporada en SimpleNLG-es[1].
 
-→ For more examples on clauses, look at `testsrc/ClauseTest.java`.
+→ Para ver más ejemplos de cláusulas, ver `testsrc/ClauseTest.java`.
 
 ---
-[1] And, as we will see later, rules of grammar will have also been enforced in building up the smaller constituents of the sentence (such as `NPPhraseSpec` and `PPPhraseSpec`) to ensure they are well-formed. Thus, the rules of grammar which SimpleNLG implements are not defined within a single module of the SimpleNLG code but instead are spread throughout the various class definitions.
+[1] Como veremos más adelante, las reglas de la gramática también se aplican en la construcción de los componentes más pequeños de la frase (como `NPPhraseSpec` y `PPPhraseSpec`) para asegurar que están bien formados. Por lo tanto, las reglas de gramática que implementa SimpleNLG-es no se definen dentro de un solo módulo sino que se distribuyen a lo largo de las diversas definiciones de clase.
