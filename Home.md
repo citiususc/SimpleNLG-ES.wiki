@@ -1,4 +1,4 @@
-## Introduction
+## Introducción
 
 SimpleNLG-es es una adaptación bilingüe inglés / español de [SimpleNLG v4.4](https://github.com/simplenlg/simplenlg).
 
