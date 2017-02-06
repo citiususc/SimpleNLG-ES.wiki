@@ -1,4 +1,4 @@
-## Introducción
+## Introducción
 
 Este tutorial proporciona información sobre la biblioteca simpleNLG-es, cómo configurarla y cómo usarla. En las páginas siguientes se asumen conocimientos básicos de java y programación orientada a objetos. Por ejemplo, es necesario entender qué es una clase y una instancia de una clase.
 
