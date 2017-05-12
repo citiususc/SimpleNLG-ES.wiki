@@ -1,4 +1,4 @@
-Al igual que otros sistemas de procesamiento de lenguaje natural, SimpleNLG-ES necesita información acerca de las palabras. Esta información la proporciona un lexicon. En SimpleNLG-ES hemos incluido como lexicon el diccionario español proporcionado por el proyecto FreeLing. Se accede al lexicon a través de:
+Al igual que otros sistemas de procesamiento de lenguaje natural, SimpleNLG-ES necesita información acerca de las palabras. Esta información la proporciona un lexicon. En SimpleNLG-ES hemos incluido como lexicon el diccionario español proporcionado por el proyecto FreeLing [1]. Se accede al lexicon a través de:
 
         Lexicon lexicon = new XMLLexicon();
 
@@ -13,4 +13,5 @@ Una vez que tengamos un lexicon, podemos crear un `NLGFactory` (objeto que crea 
         NLGFactory nlgFactory = new NLGFactory(lexicon);
         Realiser realiser = new Realiser(lexicon);
 
-http://nlp.lsi.upc.edu/freeling/node/1
+--
+FreeLing, una herramienta de código abierto para el análisis del lenguaje:  http://nlp.lsi.upc.edu/freeling/node/1
