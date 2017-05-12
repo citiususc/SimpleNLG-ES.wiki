@@ -1,4 +1,4 @@
-Al igual que otros sistemas de procesamiento de lenguaje natural, SimpleNLG-es necesita información acerca de las palabras; Esto se llama un lexicon. SimpleNLG-es viene con un lexicon simple integrado en el sistema, al que se accede a través de:
+Al igual que otros sistemas de procesamiento de lenguaje natural, SimpleNLG-ES necesita información acerca de las palabras; Esto se llama un lexicon. SimpleNLG-ES viene con un lexicon simple integrado en el sistema, al que se accede a través de:
 
         Lexicon lexicon = new XMLLexicon();
 
