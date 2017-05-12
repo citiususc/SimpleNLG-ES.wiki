@@ -13,7 +13,7 @@ Este tutorial proporciona información sobre la biblioteca SimpleNLG-ES, cómo c
 * [Sección V - Generando una oración simple](Sección V – Generando una oración simple)
 * [Sección VI - Verbos](Sección VI – Verbos)
 * [Sección VII - ¿Qué son los complementos?](Sección VII – Qué son los complementos)
-* [Sección VIII - Adición de adjetivos mediante el 'modifier'](Sección VIII – Adición de adjetivos mediante el 'modifier')
+* [Sección VIII - Adición de adjetivos mediante el modificadores](Sección VIII – Adición de adjetivos mediante modificadores)
 * [Sección IX - Modificadores vs. complementos](Sección IX – Modificadores vs. complementos)
 * [Sección X - Añadiendo múltiples sujetos y complementos](Sección X – Añadiendo múltiples sujetos y complementos)
 * [Sección XI - Frases preposicionales](Sección XI – Frases preposicionales)
