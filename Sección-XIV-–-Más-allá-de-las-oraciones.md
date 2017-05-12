@@ -1,4 +1,4 @@
-Hemos visto muchas formas de crear frases individuales. Pero, ¿qué haces si quieres juntar esas frases para crear un párrafo más grande? SimpleNLG-es puede hacerlo utilizando la clase `DocumentElement`. Esta clase se utiliza para definir elementos que forman parte de una estructura textual mayor (documentos, secciones, párrafos, oraciones, listas).
+Hemos visto muchas formas de crear frases individuales. Pero, ¿qué haces si quieres juntar esas frases para crear un párrafo más grande? SimpleNLG-ES puede hacerlo utilizando la clase `DocumentElement`. Esta clase se utiliza para definir elementos que forman parte de una estructura textual mayor (documentos, secciones, párrafos, oraciones, listas).
 
 Para crear un párrafo, se combinan las instancias de "DocumentElement" usando `createParagraph`. Para crear una sección, se combinan las instancias `DocumentElement` con` createSection`. Del mismo modo, para crear una lista, se pueden combinar estos elementos utilizando `createList`, y para crear un documento, se debería usar `createDocument`. A continuación, se analiza el uso de `createParagraph` y` createSection`.
 
