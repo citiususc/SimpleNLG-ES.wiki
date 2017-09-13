@@ -1,4 +1,4 @@
-En lo que respecta a SimpleNLG-ES, un complemento es cualquier cosa que viene después del verbo. Cuando etiquetas algo como un complemento SimpleNLG-ES lo colocará, después del verbo[1]. Si se ha especificado un complemento directo, lo colocará después del verbo y del complemento directo.
+Para SimpleNLG-ES, un complemento es cualquier elemento que viene después del verbo. Por tanto, cuando se etiqueta algo como complemento, SimpleNLG-ES lo colocará tras el verbo [1]. Si se ha especificado un complemento directo, lo colocará después del verbo y del complemento directo.
 
 En las siguientes oraciones podemos ver ejemplos de complementos en cursiva:
 
@@ -37,4 +37,4 @@ Hay que tener en cuenta que sólo las instancias del tipo `SPhraseSpec` pueden t
 → Para ver más ejemplos sobre complementos, ver  `testsrc/FPTest.java`.
 
 ***
-[1] Incluso si etiquetas una cadena sin sentido como "shabadoo" como complemento, simpleNLG-es lo agregará después del verbo.
+[1] Esto ocurre siempre, incluso si se etiqueta complemento una cadena sin significado (por ejemplo, "shabadoo"), SimpleNLG-ES lo agregará a continuación del verbo.
