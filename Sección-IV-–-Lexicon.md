@@ -14,4 +14,4 @@ Una vez que tengamos un lexicon, podemos crear un `NLGFactory` (objeto que crea 
         Realiser realiser = new Realiser(lexicon);
 
 ***
-FreeLing, una herramienta de código abierto para el análisis del lenguaje:  http://nlp.lsi.upc.edu/freeling/node/1
+[1] FreeLing, una herramienta de código abierto para el análisis del lenguaje:  http://nlp.lsi.upc.edu/freeling/node/1
