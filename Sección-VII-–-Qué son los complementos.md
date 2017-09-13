@@ -30,7 +30,7 @@ Podemos añadir cualquier tipo de complemento:
         
 Lo que generará:
 
-        Mary persigue un mono muy rápido a pesar de su agotamiento.
+        María persigue un mono muy rápido a pesar de su agotamiento.
         
 Hay que tener en cuenta que sólo las instancias del tipo `SPhraseSpec` pueden tener un complemento. Los sustantivos y verbos tienen modificadores, que discutiremos a continuación.
 
