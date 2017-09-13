@@ -46,7 +46,7 @@ SimpleNLG-es puede generar preguntas simples de sí / no. Por ejemplo:
         
 Generará:
 
-        ¿Perseguirá María al mono?
+        ¿Perseguirá María un mono?
         
 SimpleNLG-es también puede generar preguntas sencillas. Por ejemplo:
 
