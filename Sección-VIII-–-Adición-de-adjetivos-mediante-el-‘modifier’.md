@@ -32,7 +32,7 @@ el mismo modo, podemos dejar que el mundo sepa que María está persiguiendo al 
         
 La salida será:
 
-Rápida María persigue un mono rápidamente.  
+        Rápida María persigue un mono rápidamente.  
       
 → Para ver más ejemplos de frases nominales, ver `testsrc/NounPhraseTest.java`.
 
