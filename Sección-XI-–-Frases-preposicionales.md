@@ -19,7 +19,7 @@ A continuación se muestran tres formas diferentes de crear la frase preposicion
 
 * Forma simple:
 
-        p.addComplement("in the park");
+        p.addComplement("en el parque");
         
 * Forma semi-compleja:
 
