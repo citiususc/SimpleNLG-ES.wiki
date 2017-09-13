@@ -1,10 +1,10 @@
-Sabemos que María es una buena corredora, por lo que podemos asignarle un adjetivo adecuado, como "rápida". Esto se puede generar con la librería usando el concepto de modificador.
+Sabemos que María es una buena corredora, por lo que podemos asignarle un adjetivo adecuado, como "rápida". Esto se puede generar con SimpleNLG-ES usando el concepto de modificador.
 
-Sin embargo, para considerar a María «rápida», ya no podrás referirte a ella como «sujeto» de la oración. En su lugar, hay que definir su nombre como una frase nominal. De esta forma, podemos atribuir el adjetivo «rápida» a María utilizando la función de modificador.
+Sin embargo, para considerar a María «rápida», no podremos referirnos a ella como «sujeto» de la oración. En su lugar, debemos definir su nombre como una frase nominal. De esta forma, podemos atribuir el adjetivo «rápida» a María utilizando la función de modificador.
 
         NPPhraseSpec subject = nlgFactory.createNounPhrase("María");
         
-Además vamos a definir también el complemento diecto como una frase nominal y el verbo como una frase verbal. Esto nos permitirá hacer otras cosas más adelante, como añadir un modificador a cada uno.
+Además vamos a definir también el complemento directo como una frase nominal y el verbo como una frase verbal. Esto nos permitirá hacer otras cosas más adelante, como añadir un modificador a cada uno.
 
         NPPhraseSpec object = nlgFactory.createNounPhrase("un mono");
         VPPhraseSpec verb = nlgFactory.createVerbPhrase("perseguir");
