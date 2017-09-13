@@ -49,6 +49,6 @@ Si hubiéramos escogido el primer o segundo método, añadir el adjetivo 'frondo
 
 En otras palabras, habría que programar un realizador como SimpleNLG-ES.
 
-Entonces, ¿por qué, dado el inconveniente mencionado anteriormente, podríamos optar por definir una oración utilizando los métodos #1 y #2? Porque a veces simplemente queremos generar texto enlatado, es decir, texto que sabemos que no necesitará ser ampliado o cambiado. Si simplemente queremos que la salida sea tal cual está, y sabemos que no vamos a cambiar una frase (como 'en el parque'), entonces tiene sentido tratarla como una entidad uniforme, como lo hacen los dos primeros métodos.
+Entonces, ¿por qué, dado el inconveniente mencionado anteriormente, podríamos optar por definir una oración utilizando los métodos 1 y 2? Porque a veces simplemente queremos generar texto enlatado, es decir, texto que sabemos que no necesitará ser ampliado o cambiado. Si simplemente queremos que la salida sea tal cual está, y sabemos que no vamos a cambiar una frase (como 'en el parque'), entonces tiene sentido tratarla como una entidad uniforme, como lo hacen los dos primeros métodos.
 
 → Para ver más ejemplos de frases preposicionales, ver `testsrc/PrepositionalPhraseTest.java`.
