@@ -16,7 +16,7 @@ Veamos cómo definiríamos y combinaríamos diferentes partes del discurso para 
         p.setVerb("perseguir");
         p.setObject("un mono");
 
-El conjunto anterior de llamadas define los componentes de la oración que deseamos construir: se ha especificado un sujeto, un verbo y un complemento directo para nuestra oración. Ahora, lo único que falta es usar el Realiser, que tomará estos diferentes componentes de la oración, los combinará y generará el texto para que el resultado sea sintáctica y morfológicamente correcto:
+El conjunto anterior de llamadas define los componentes de la oración que deseamos construir: se ha especificado un sujeto, un verbo y un complemento directo para nuestra oración. Ahora, lo único que falta es usar el `realiser`, que tomará estos diferentes componentes de la oración, los combinará y generará el texto para que el resultado sea sintáctica y morfológicamente correcto:
 
         String output2 = realiser.realiseSentence(p);
         System.out.println(output2);
