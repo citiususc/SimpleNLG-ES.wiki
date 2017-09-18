@@ -57,7 +57,7 @@ Ahora necesitamos usar el Realiser para generar la salida de la cadena:
         String output = realiser.realiseSentence(s1);
         System.out.println(output);
 
-Es importante tener en cuenta que sólo es necesario crear el `Lexicon`,` NLGFactory` y `Realiser` una vez dentro del programa; No es necesario crearlos para cada frase que se vaya a generar. Así que una buena idea es crearlos al inicio del programa y utilizarlos durante la ejecución del programa.
+Es importante tener en cuenta que sólo es necesario crear el `Lexicon`,` NLGFactory` y `Realiser` una vez dentro del programa; No es necesario crearlos para cada frase que se vaya a generar. Así que una buena idea es crearlos al inicio del programa y utilizarlos durante la ejecución del programa. De hecho, si el lexicón utilizado contiene un número elevado de términos, recargarlo cada vez que se genere una frase puede añadir una cantidad importante de tiempo a la ejecución de la realización lingüística.
 
 ## Pasos necesarios para generar una oración más compleja
 
