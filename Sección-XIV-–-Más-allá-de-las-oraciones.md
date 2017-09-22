@@ -35,7 +35,7 @@ La salida resultante es:
 
         María persigue un mono. El mono pelea. María está nerviosa.
 
-Hay que tener en cuenta que en los últimos pasos, estamos usando el `realiser` de manera diferente que en todos los ejemplos anteriores: En lugar de usar `realiser.realiseSentence ()`, como lo hicimos para las oraciones individuales, ahora estamos usando `Realiser.realise().getRealisation()`.
+Hay que tener en cuenta que en los últimos pasos, estamos usando el `realiser` de manera diferente que en todos los ejemplos anteriores: En lugar de usar `realiser.realiseSentence()`, como lo hicimos para las oraciones individuales, ahora estamos usando `Realiser.realise().getRealisation()`.
 
 ## Creando una sección
 
