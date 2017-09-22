@@ -1,6 +1,6 @@
 Volviendo al hecho de María persiguiendo un mono, vamos a añadir a la acción un escenario: "María persigue un mono **en el parque**".
 
-La frase "en el parque" es una frase preposicional. Hay diversas formad e crear frases preposicionales con SimpleNLG-ES. Las más sencilla sería pasar la cadena de caracteres "en el parque" al método `addComplement`d:
+La frase "en el parque" es una frase preposicional. Hay diversas formas de crear frases preposicionales con SimpleNLG-ES. Las más sencilla sería pasar la cadena de caracteres "en el parque" al método `addComplement`:
 
         SPhraseSpec p = nlgFactory.createClause("María", "perseguir", "un mono");
         p.addComplement("en el parque");
