@@ -12,7 +12,7 @@ La salida resultante sería:
         
 SimpleNLG-ES añadió automáticamente la conjunción 'y' y cambió la conjugación del verbo para que coincida con los múltiples sujetos de la oración.
 
-Del mismo modo, podemos tener varios complementos en un `SPhraseSpec`. Suponiendo que María y tu jirafa han encontrado a más gente a quien aterrorizar. En lugar de `p.setObject (" un mono ")`, se escribiría:
+Del mismo modo, podemos tener varios complementos en un `SPhraseSpec`. Suponiendo que María y tu jirafa han encontrado a más gente a quien aterrorizar. En lugar de `p.setObject(" un mono ")`, se escribiría:
 
         NPPhraseSpec object1 = nlgFactory.createNounPhrase("un mono");
         NPPhraseSpec object2 = nlgFactory.createNounPhrase("a Jorge");
