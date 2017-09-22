@@ -25,7 +25,7 @@ La salida resultante será:
 
         María y una jirafa persiguen un mono, a Jorge y a Marta.
         
-Si Mary y la jirafa corren tan rápido que no se puede ver a quién persiguen, se puede cambiar la conjunción en los elementos coordinados:
+Si María y la jirafa corren tan rápido que no se puede ver a quién persiguen, se puede cambiar la conjunción en los elementos coordinados:
 
         obj.setFeature(Feature.CONJUNCTION, "or");
         
